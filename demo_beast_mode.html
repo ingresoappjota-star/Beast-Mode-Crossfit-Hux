@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beast Mode Crossfit Hux</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #D4001A;
+  --accent:  #FF4D00;
+  --gold:    #FFB800;
+  --bg:      #080808;
+  --surface: #111111;
+  --border:  #1e1e1e;
+  --text:    #F0EDE8;
+  --muted:   #777770;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Barlow',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.9rem 1.5rem;background:rgba(8,8,8,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Black Han Sans',sans-serif;font-size:1.5rem;color:var(--primary);letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:8px}
+.nav-logo span{font-size:1.2rem}
+.nav-links{display:flex;gap:.15rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.78rem;font-weight:600;padding:.4rem .7rem;border-radius:6px;transition:all .2s;letter-spacing:.05em;text-transform:uppercase}
+.nav-links a:hover,.nav-links a.active{color:var(--text);background:var(--surface)}
+.nav-cta{background:var(--primary)!important;color:#fff!important;border-radius:7px!important}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 1.5rem 3rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 70% 55% at 50% 5%,rgba(212,0,26,.22) 0%,transparent 70%),radial-gradient(ellipse 40% 30% at 85% 85%,rgba(255,184,0,.07) 0%,transparent 60%)}
+.hero-texture{position:absolute;inset:0;z-index:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.015) 0,rgba(255,255,255,.015) 1px,transparent 0,transparent 50%);background-size:20px 20px}
+.hero-content{position:relative;z-index:1;max-width:740px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1.25rem;animation:up .5s ease both}
+.hero-eyebrow::before,.hero-eyebrow::after{content:'';width:24px;height:1px;background:var(--gold);opacity:.6}
+.hero h1{font-family:'Black Han Sans',sans-serif;font-size:clamp(3.8rem,13vw,8rem);line-height:.88;letter-spacing:.03em;color:var(--text);margin-bottom:.6rem;animation:up .5s .08s ease both}
+.hero h1 .red{color:var(--primary);display:block}
+.hero h1 .outline{-webkit-text-stroke:2px var(--text);color:transparent;display:block;font-size:clamp(2.8rem,9vw,5.5rem)}
+.hero-sub{font-size:1rem;color:var(--muted);font-weight:400;max-width:420px;margin:1.5rem auto 2.5rem;line-height:1.65;animation:up .5s .16s ease both}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap;justify-content:center;animation:up .5s .24s ease both}
+.btn-red{background:var(--primary);color:#fff;padding:.9rem 2rem;border-radius:8px;font-family:'Barlow',sans-serif;font-size:.95rem;font-weight:700;border:none;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.04em}
+.btn-red:hover{background:var(--accent);transform:translateY(-2px);box-shadow:0 8px 28px rgba(212,0,26,.45)}
+.btn-outline{background:transparent;color:var(--text);padding:.9rem 2rem;border-radius:8px;font-family:'Barlow',sans-serif;font-size:.95rem;font-weight:600;border:1px solid var(--border);cursor:pointer;text-decoration:none;transition:all .2s;display:inline-flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.04em}
+.btn-outline:hover{border-color:var(--muted);background:var(--surface)}
+.wolf-icon{position:absolute;right:-60px;bottom:-40px;font-size:18rem;opacity:.04;z-index:0;line-height:1;pointer-events:none;animation:up .8s .3s ease both}
+
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* TICKER */
+.ticker{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--primary);padding:.55rem 0;overflow:hidden;white-space:nowrap}
+.ticker-inner{display:inline-flex;gap:2rem;animation:ticker 18s linear infinite}
+.ticker-item{font-family:'Black Han Sans',sans-serif;font-size:.9rem;letter-spacing:.1em;color:#fff;display:flex;align-items:center;gap:.75rem}
+.ticker-item::after{content:'🐺';font-size:.7rem}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* STATS */
+.stats{display:flex;justify-content:center;flex-wrap:wrap;background:var(--surface);border-bottom:1px solid var(--border)}
+.stat{flex:1;min-width:130px;display:flex;flex-direction:column;align-items:center;padding:1.6rem 1rem;border-right:1px solid var(--border);text-align:center}
+.stat:last-child{border-right:none}
+.stat-n{font-family:'Black Han Sans',sans-serif;font-size:2.4rem;color:var(--primary);line-height:1}
+.stat-l{font-size:.65rem;color:var(--muted);font-weight:600;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+
+/* CLASES */
+section{padding:4.5rem 1.5rem;max-width:1080px;margin:0 auto}
+.s-label{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--primary);margin-bottom:.6rem}
+.s-title{font-family:'Black Han Sans',sans-serif;font-size:clamp(1.8rem,5vw,3.2rem);line-height:1;margin-bottom:.75rem}
+.s-sub{color:var(--muted);font-size:.95rem;max-width:420px;line-height:1.6;margin-bottom:2.5rem}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:1px;background:var(--border);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.card{background:var(--surface);padding:1.4rem;display:flex;flex-direction:column;gap:.65rem;cursor:pointer;transition:background .2s}
+.card:hover{background:#171717}
+.c-time{font-size:.65rem;color:var(--gold);font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.c-name{font-family:'Black Han Sans',sans-serif;font-size:1.7rem;letter-spacing:.02em;color:var(--text)}
+.c-tags{display:flex;gap:.4rem;flex-wrap:wrap}
+.c-tag{font-size:.62rem;font-weight:600;padding:3px 7px;border-radius:4px;background:var(--bg);color:var(--muted);border:1px solid var(--border);text-transform:uppercase;letter-spacing:.05em}
+.c-spots{font-size:.74rem;color:var(--muted);margin-top:auto;display:flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:#22c55e;flex-shrink:0}
+.dot.few{background:#f59e0b}
+.dot.full{background:var(--primary)}
+
+/* BENEFICIOS */
+.bene-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem}
+.bene{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:border-color .2s,transform .2s}
+.bene:hover{border-color:rgba(212,0,26,.4);transform:translateY(-3px)}
+.bene-icon{width:44px;height:44px;border-radius:10px;background:rgba(212,0,26,.12);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.9rem}
+.bene-title{font-weight:700;font-size:.95rem;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.03em}
+.bene-desc{font-size:.82rem;color:var(--muted);line-height:1.6}
+
+/* PLANES */
+.plans-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem}
+.plan{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.75rem 1.5rem;display:flex;flex-direction:column;gap:.9rem;transition:transform .2s}
+.plan:hover{transform:translateY(-4px)}
+.plan.hot{border-color:var(--primary)}
+.plan.hot::before{content:'MÁS POPULAR';position:absolute;top:.9rem;right:.9rem;font-size:.58rem;font-weight:800;letter-spacing:.12em;color:var(--primary);background:rgba(212,0,26,.12);padding:2px 8px;border-radius:4px}
+.plan{position:relative}
+.plan-name{font-family:'Black Han Sans',sans-serif;font-size:1.5rem;letter-spacing:.03em}
+.plan-price{display:flex;align-items:baseline;gap:4px}
+.plan-cur{font-size:.9rem;color:var(--muted)}
+.plan-amt{font-family:'Black Han Sans',sans-serif;font-size:2.8rem;line-height:1;color:var(--text)}
+.plan-per{font-size:.75rem;color:var(--muted)}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:.45rem;flex:1}
+.plan-feats li{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.plan-feats li::before{content:'✓';color:var(--primary);font-weight:800;font-size:.85rem}
+.plan-btn{width:100%;padding:.8rem;border-radius:8px;font-size:.88rem;font-weight:700;cursor:pointer;border:none;font-family:'Barlow',sans-serif;text-transform:uppercase;letter-spacing:.04em;transition:all .2s}
+.plan-btn.solid{background:var(--primary);color:#fff}
+.plan-btn.solid:hover{background:var(--accent)}
+.plan-btn.ghost{background:transparent;color:var(--text);border:1px solid var(--border)}
+.plan-btn.ghost:hover{border-color:var(--muted)}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.8);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:1rem}
+.overlay.open{display:flex}
+.modal{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:2rem;max-width:400px;width:100%;animation:up .25s ease}
+.m-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1.5rem}
+.m-title{font-family:'Black Han Sans',sans-serif;font-size:1.9rem}
+.m-close{background:none;border:none;color:var(--muted);cursor:pointer;font-size:1.1rem;padding:4px}
+.m-close:hover{color:var(--text)}
+.fg{margin-bottom:.9rem}
+.fl{font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.35rem;display:block}
+.fi{width:100%;padding:.7rem .9rem;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-family:'Barlow',sans-serif;font-size:.88rem;transition:border-color .2s}
+.fi:focus{outline:none;border-color:var(--primary)}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:2rem 1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto}
+.f-logo{font-family:'Black Han Sans',sans-serif;font-size:1.3rem;color:var(--primary)}
+.f-links{display:flex;gap:1.25rem;flex-wrap:wrap}
+.f-links a{font-size:.78rem;color:var(--muted);text-decoration:none;transition:color .2s}
+.f-links a:hover{color:var(--text)}
+.f-copy{font-size:.72rem;color:var(--muted)}
+
+@media(max-width:640px){.nav-links{display:none}.stats{flex-direction:column}.stat{border-right:none;border-bottom:1px solid var(--border)}.stat:last-child{border-bottom:none}footer{flex-direction:column;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">🐺 BEAST MODE HUX</a>
+  <div class="nav-links">
+    <a href="#clases" class="active">Clases</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#planes">Planes</a>
+  </div>
+  <a href="#reservar" class="nav-cta nav-links" style="display:inline-flex">Reservar clase</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="wolf-icon">🐺</div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Bahías de Huatulco · Oaxaca · México</div>
+    <h1>
+      <span>BEAST</span>
+      <span class="red">MODE</span>
+      <span class="outline">HUX</span>
+    </h1>
+    <p class="hero-sub">Transforma tu energía. Entrena tu cuerpo, mente y espíritu. CrossTraining + HYROX en el box playero más bonito de Oaxaca.</p>
+    <div class="hero-actions">
+      <a href="#clases" class="btn-red">Ver clases de hoy →</a>
+      <a href="#planes" class="btn-outline">Ver planes</a>
+    </div>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">CROSSTRAINING</span>
+    <span class="ticker-item">HYROX</span>
+    <span class="ticker-item">WEIGHTLIFTING</span>
+    <span class="ticker-item">OPEN BOX</span>
+    <span class="ticker-item">BEAST MODE HUX</span>
+    <span class="ticker-item">HUATULCO OAXACA</span>
+    <span class="ticker-item">CROSSTRAINING</span>
+    <span class="ticker-item">HYROX</span>
+    <span class="ticker-item">WEIGHTLIFTING</span>
+    <span class="ticker-item">OPEN BOX</span>
+    <span class="ticker-item">BEAST MODE HUX</span>
+    <span class="ticker-item">HUATULCO OAXACA</span>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat"><span class="stat-n">200+</span><span class="stat-l">Miembros activos</span></div>
+  <div class="stat"><span class="stat-n">10</span><span class="stat-l">Clases por día</span></div>
+  <div class="stat"><span class="stat-n">6</span><span class="stat-l">Coaches</span></div>
+  <div class="stat"><span class="stat-n">5+</span><span class="stat-l">Años de comunidad</span></div>
+</div>
+
+<section id="clases">
+  <div class="s-label">Hoy en el box</div>
+  <h2 class="s-title">Clases de hoy</h2>
+  <p class="s-sub">Reservá tu lugar. Cupos limitados — el box playero más bonito de Oaxaca te espera. 📞 958 128 8764</p>
+  <div class="grid">
+    <div class="card" onclick="openModal('CrossTraining','06:00')">
+      <div class="c-time">06:00 AM</div>
+      <div class="c-name">CrossTraining</div>
+      <div class="c-tags"><span class="c-tag">60 min</span><span class="c-tag">Todos los niveles</span></div>
+      <div class="c-spots"><span class="dot"></span> 8 lugares disponibles</div>
+    </div>
+    <div class="card" onclick="openModal('HYROX Prep','07:30')">
+      <div class="c-time">07:30 AM</div>
+      <div class="c-name">HYROX Prep</div>
+      <div class="c-tags"><span class="c-tag">75 min</span><span class="c-tag">Martes y Sábado</span></div>
+      <div class="c-spots"><span class="dot few"></span> 4 lugares disponibles</div>
+    </div>
+    <div class="card" onclick="openModal('Weightlifting','09:00')">
+      <div class="c-time">09:00 AM</div>
+      <div class="c-name">Weightlifting</div>
+      <div class="c-tags"><span class="c-tag">60 min</span><span class="c-tag">Intermedio</span></div>
+      <div class="c-spots"><span class="dot"></span> 10 lugares disponibles</div>
+    </div>
+    <div class="card" onclick="openModal('Open Box','11:00')">
+      <div class="c-time">11:00 AM</div>
+      <div class="c-name">Open Box</div>
+      <div class="c-tags"><span class="c-tag">Libre</span><span class="c-tag">Sin reserva</span></div>
+      <div class="c-spots"><span class="dot"></span> Acceso libre</div>
+    </div>
+    <div class="card" onclick="openModal('CrossTraining','18:00')">
+      <div class="c-time">06:00 PM</div>
+      <div class="c-name">CrossTraining</div>
+      <div class="c-tags"><span class="c-tag">60 min</span><span class="c-tag">Todos los niveles</span></div>
+      <div class="c-spots"><span class="dot full"></span> Lleno · Lista de espera</div>
+    </div>
+    <div class="card" onclick="openModal('Strength','19:30')">
+      <div class="c-time">07:30 PM</div>
+      <div class="c-name">Strength</div>
+      <div class="c-tags"><span class="c-tag">60 min</span><span class="c-tag">Avanzado</span></div>
+      <div class="c-spots"><span class="dot few"></span> 3 lugares disponibles</div>
+    </div>
+  </div>
+</section>
+
+<section id="nosotros">
+  <div class="s-label">¿Por qué Beast Mode?</div>
+  <h2 class="s-title">Tu app, tu marca</h2>
+  <p class="s-sub">Todo lo que tu comunidad necesita en un solo lugar.</p>
+  <div class="bene-grid">
+    <div class="bene"><div class="bene-icon">📅</div><div class="bene-title">Reservas en segundos</div><div class="bene-desc">Reservá tu clase desde la app, en cualquier momento. Cancelá hasta 2 horas antes sin cargo.</div></div>
+    <div class="bene"><div class="bene-icon">🏋️</div><div class="bene-title">WOD del día</div><div class="bene-desc">Revisá el entrenamiento antes de ir. Llegá listo para dejarlo todo en el box.</div></div>
+    <div class="bene"><div class="bene-icon">📊</div><div class="bene-title">Tu progreso</div><div class="bene-desc">Registrá RMs, benchmarks y PRs. Visualizá tu evolución semana a semana.</div></div>
+    <div class="bene"><div class="bene-icon">🔔</div><div class="bene-title">Alertas de cupo</div><div class="bene-desc">Te avisamos cuando se libera un lugar en clases llenas. Nunca te perdés un entrenamiento.</div></div>
+    <div class="bene"><div class="bene-icon">💳</div><div class="bene-title">Membresía digital</div><div class="bene-desc">Renovás, ves tus clases restantes y gestionás tu plan sin papeles ni llamadas.</div></div>
+    <div class="bene"><div class="bene-icon">🏆</div><div class="bene-title">Leaderboard del box</div><div class="bene-desc">¿Quién movió más peso esta semana? Competí sano con tu comunidad.</div></div>
+  </div>
+</section>
+
+<section id="planes">
+  <div class="s-label">Membresías</div>
+  <h2 class="s-title">Elegí tu plan</h2>
+  <p class="s-sub">Sin contratos. Cancelás cuando querés.</p>
+  <div class="plans-grid">
+    <div class="plan">
+      <div class="plan-name">Starter</div>
+      <div class="plan-price"><span class="plan-cur">$</span><span class="plan-amt">1,500</span><span class="plan-per">/mes MXN</span></div>
+      <ul class="plan-feats"><li>8 clases por mes</li><li>Acceso a la app</li><li>WOD del día</li><li>Seguimiento de marcas</li></ul>
+      <button class="plan-btn ghost" onclick="openModal('Starter','')">Empezar →</button>
+    </div>
+    <div class="plan hot">
+      <div class="plan-name">Beast Mode</div>
+      <div class="plan-price"><span class="plan-cur">$</span><span class="plan-amt">2,400</span><span class="plan-per">/mes MXN</span></div>
+      <ul class="plan-feats"><li>Clases ilimitadas</li><li>HYROX incluido</li><li>Acceso prioritario a cupos</li><li>Leaderboard del box</li><li>1 evaluación física/mes</li></ul>
+      <button class="plan-btn solid" onclick="openModal('Beast Mode','')">Activar Beast Mode →</button>
+    </div>
+    <div class="plan">
+      <div class="plan-name">Open</div>
+      <div class="plan-price"><span class="plan-cur">$</span><span class="plan-amt">900</span><span class="plan-per">/mes MXN</span></div>
+      <ul class="plan-feats"><li>Acceso libre sin reserva</li><li>Horarios no pico</li><li>Acceso a la app</li></ul>
+      <button class="plan-btn ghost" onclick="openModal('Open','')">Empezar →</button>
+    </div>
+  </div>
+</section>
+
+<div class="overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div class="m-head">
+      <div><div class="m-title" id="mc">CrossTraining</div><div style="font-size:.78rem;color:var(--muted);margin-top:4px" id="mt">06:00 hs</div></div>
+      <button class="m-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="fg"><label class="fl">Nombre completo</label><input class="fi" type="text" placeholder="Tu nombre"></div>
+    <div class="fg"><label class="fl">Teléfono / WhatsApp</label><input class="fi" type="tel" placeholder="958 xxx xxxx"></div>
+    <div class="fg"><label class="fl">Membresía</label><select class="fi"><option>Beast Mode (ilimitado)</option><option>Starter — me quedan 5 clases</option><option>Open</option></select></div>
+    <button class="btn-red" style="width:100%;justify-content:center;margin-top:.5rem" onclick="confirm()">Confirmar reserva →</button>
+  </div>
+</div>
+
+<div style="border-top:1px solid var(--border);margin-top:3rem"></div>
+<footer>
+  <div class="f-logo">🐺 BEAST MODE HUX</div>
+  <div class="f-links"><a href="#">Instagram</a><a href="#">WhatsApp</a><a href="#">Política de privacidad</a></div>
+  <div class="f-copy">© 2025 Beast Mode Crossfit Hux · Bahías de Huatulco, Oaxaca</div>
+</footer>
+
+<script>
+function openModal(c,t){document.getElementById('mc').textContent=c;document.getElementById('mt').textContent=t?t+' hs':'Membresía';document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
+function confirm(){closeModal();const t=document.createElement('div');t.style.cssText='position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);background:var(--primary);color:#fff;padding:.75rem 1.5rem;border-radius:8px;font-size:.88rem;font-weight:700;z-index:999;font-family:Barlow,sans-serif;text-transform:uppercase;letter-spacing:.04em';t.textContent='✓ Reserva confirmada — nos vemos en el box 🐺';document.body.appendChild(t);setTimeout(()=>t.remove(),3500)}
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}})})
+</script>
+</body>
+</html>
